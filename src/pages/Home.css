@@ -785,7 +785,6 @@
   position: relative;
   overflow: hidden;
   background-color: var(--color-background-soft);
-  margin-bottom: 2rem;
 }
 
 .testimonials::before {
@@ -913,6 +912,13 @@
   line-height: 1;
   color: rgba(255, 153, 0, 0.12);
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .testimonial-card {
+    padding: var(--space-2xl);
+    margin-top: var(--space-sm);
+  }
 }
 
 .testimonial-card:hover {
