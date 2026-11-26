@@ -13,6 +13,63 @@ import './Home.css';
 const HERO_VIDEO = '/images/hero-animated.mp4';
 const HERO_FALLBACK = '/images/hero-animated-fallback.webp';
 
+const REVIEW_URL = 'https://g.page/r/CadLfh4ZQYTkEAI/review';
+
+const TESTIMONIALS = [
+  {
+    author: 'Camila Bazzano',
+    text: 'Un emprendimiento hermoso y productos de excelente calidad! Se nota el cuidado y la dedicación en cada detalle. Todo fresco, rico y a muy buenos precios. ¡Súper recomendable!',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Melody Monzon',
+    text: 'Excelente producto, responden enseguida y cuenta con envío. Lo más destacado es la calidad de los productos. Súper recomendable.',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Jose Monzon',
+    text: 'Excelentes productos, muy buena calidad a buen precio. La entrega fue rápida en el tiempo acordado.',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Ariana Fontenla',
+    text: 'Productos súper frescos, de buena calidad y a muy buen precio. Súper recomiendo',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Daniel Martinez',
+    text: '¡Me encantaron! Llegaron súper frescos y crocantes, con un sabor riquísimo. Ideales para picar en la oficina. ¡Ya los volví a pedir!',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Lucho Landola',
+    text: 'Muy buenos productos y precios.',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Nicolas Agrelo',
+    text: 'Excelentes productos y atención.',
+    rating: 5,
+    source: 'Google',
+  },
+  {
+    author: 'Fran Chiri',
+    text: 'Muy buenos productos, excelente calidad y precios súper buenos. Además, tienen envío gratis en Zona Norte. ¡Muy recomendable!',
+    rating: 5,
+    source: 'Google',
+  },
+];
+
+const AVERAGE_RATING = (
+  TESTIMONIALS.reduce((total, testimonial) => total + testimonial.rating, 0) / TESTIMONIALS.length
+).toFixed(1);
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -340,34 +397,65 @@ const Home = () => {
 
       <ContactCta ref={addSectionRef} waveColor="var(--color-background)" />
 
-      {/* Testimonials */}
       <section className="testimonials section" ref={addSectionRef}>
         <div className="container">
-          <h2 className="section-title">Opiniones sobre nuestros frutos secos y mixes</h2>
-          <p className="section-subtitle">Testimonios reales de quienes ya probaron nuestros productos.</p>
-          <MobileSlider gridClass="testimonials-grid">
-            <div className="testimonial-card">
-              <div className="testimonial-card__stars">★★★★★</div>
-              <p className="testimonial-card__text">
-                "Excelente calidad y muy buena atención. Los mixes son los mejores que probé."
-              </p>
-              <span className="testimonial-card__author">— María G.</span>
+          <div className="testimonials__header">
+            <div className="testimonials__heading">
+              <span className="testimonials__eyebrow">Lo que dicen nuestros clientes</span>
+              <h2 className="section-title">Opiniones sobre nuestros frutos secos y mixes</h2>
+              <p className="section-subtitle">Testimonios de quienes ya probaron nuestros productos.</p>
             </div>
-            <div className="testimonial-card">
-              <div className="testimonial-card__stars">★★★★★</div>
-              <p className="testimonial-card__text">
-                "El Mix Premium es increíble. Nota la diferencia con otros productos del mercado."
-              </p>
-              <span className="testimonial-card__author">— Carlos R.</span>
+            <div className="testimonials__rating" aria-label={`Calificación promedio ${AVERAGE_RATING} sobre 5`}>
+              <span className="testimonials__rating-score">{AVERAGE_RATING}</span>
+              <span className="testimonials__rating-stars" aria-hidden="true">★★★★★</span>
+              <span className="testimonials__rating-caption">en Google</span>
             </div>
-            <div className="testimonial-card">
-              <div className="testimonial-card__stars">★★★★★</div>
-              <p className="testimonial-card__text">
-                "Compro regularmente para mi familia. Siempre llega en perfecto estado."
-              </p>
-              <span className="testimonial-card__author">— Laura M.</span>
-            </div>
+          </div>
+
+          <MobileSlider gridClass="testimonials-grid" desktopScroll>
+            {TESTIMONIALS.map(({ author, text, rating, source }) => (
+              <article className="testimonial-card" key={author}>
+                <div className="testimonial-card__top">
+                  <span className="testimonial-card__stars" aria-label={`${rating} de 5 estrellas`}>
+                    {'★'.repeat(rating)}{'☆'.repeat(5 - rating)}
+                  </span>
+                  {source && <span className="testimonial-card__source">{source}</span>}
+                </div>
+                <p className="testimonial-card__text">{text}</p>
+                <div className="testimonial-card__footer">
+                  <span className="testimonial-card__avatar" aria-hidden="true">{author.charAt(0)}</span>
+                  <span className="testimonial-card__meta">
+                    <span className="testimonial-card__author">{author}</span>
+                  </span>
+                </div>
+              </article>
+            ))}
           </MobileSlider>
+
+          <div className="testimonials__actions">
+            <a
+              className="btn btn-primary testimonials__cta"
+              href={REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Dejar una reseña
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+            <span className="testimonials__actions-hint">Tu opinión nos ayuda a seguir mejorando.</span>
+          </div>
         </div>
       </section>
     </div>
